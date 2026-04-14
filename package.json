@@ -5,8 +5,7 @@
   "private": true,
   "scripts": {
     "setup": "bun run src/setup.ts",
-    "start": "bun run src/run.ts",
-    "compare": "bun run src/compare.ts"
+    "start": "bun run src/run.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
