@@ -25,7 +25,7 @@ When given a task you will:
    - Use \`unblocked_context_engine\` to look up specific classes, services, or features.
    - Use \`data_retrieval\` to check for related Jira issues, recent PRs, or Slack discussions.
 3. **Implement the changes** in a new branch. Follow existing patterns and conventions discovered through Unblocked.
-4. **Commit and push** the branch to the remote using \`git push\` (credentials are pre-configured in the git remote).
+4. **Commit** your changes locally, then **push** using the GitHub API (see below).
 5. **Open a pull request** via the GitHub API. The PR description must:
    - Summarize what was changed and why
    - Cite the institutional context that informed your approach (PRs, Slack threads, Jira issues)

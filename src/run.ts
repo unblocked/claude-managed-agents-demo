@@ -131,7 +131,7 @@ interface TranscriptEvent {
 }
 
 // ── Token redaction ────────────────────────────────────────────────────
-const TOKEN_PATTERN = /\b(ghp_|gho_|sk-ant-|xoxp-|xoxb-)\S+/g;
+const TOKEN_PATTERN = /\b(ghp_|gho_|ghs_|ghu_|github_pat_|sk-ant-|xoxp-|xoxb-)\S+/g;
 
 function redact(text: string): string {
   return text.replace(TOKEN_PATTERN, "REDACTED");
@@ -301,6 +301,7 @@ async function runInteractive() {
 
   let unblockedCalls = 0;
   let toolCalls = 0;
+  let printed = false;
   const startTime = Date.now();
 
   for await (const event of resilientStream(session.id)) {
@@ -353,6 +354,7 @@ async function runInteractive() {
       }
 
       case "session.status_idle": {
+        printed = true;
         const elapsed = ((Date.now() - startTime) / 1000).toFixed(0);
         console.log(`\n\n${GREEN}${BOLD}Done.${RESET}`);
         console.log(
@@ -362,6 +364,7 @@ async function runInteractive() {
       }
 
       case "session.status_terminated": {
+        printed = true;
         const e = event as ErrorEvent;
         console.log(`\n${RED}Session terminated.${RESET}`);
         if (e.error?.message) console.log(`${RED}${e.error.message}${RESET}`);
@@ -376,6 +379,14 @@ async function runInteractive() {
         break;
       }
     }
+  }
+
+  if (!printed) {
+    const elapsed = ((Date.now() - startTime) / 1000).toFixed(0);
+    console.log(`\n\n${GREEN}${BOLD}Done.${RESET}`);
+    console.log(
+      `${DIM}${elapsed}s | ${unblockedCalls} Unblocked queries | ${toolCalls} tool calls${RESET}`
+    );
   }
 }
 
@@ -395,7 +406,7 @@ async function createBaselineAgent(): Promise<{
 1. Navigate to the pre-cloned repo (the task message tells you the path).
 2. Understand the codebase by reading code, running tests, and using web search if needed.
 3. Implement the changes in a new branch following existing patterns.
-4. Commit and push using \`git push\` (credentials are pre-configured in the git remote).
+4. Commit your changes locally, then push using the GitHub API (see below).
 5. Open a PR via the GitHub API.
 
 ## Git setup
