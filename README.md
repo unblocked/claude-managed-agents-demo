@@ -105,12 +105,22 @@ bun run start --repo acme/services --task "The order queue is backing up since y
 
 The agent checks Unblocked for recent deploys, finds the PR merged yesterday, discovers a reviewer flagged a potential deadlock risk that was dismissed, confirms it's the root cause, and opens a fix PR citing the original warning.
 
+### A/B comparison
+
+Add `--compare` to run the same task twice in parallel — once with Unblocked context and once without — then get an AI-generated analysis of the difference:
+
+```bash
+bun run start --repo acme/backend --task "Add rate limiting" --compare
+```
+
+Results are saved to `transcripts/`.
+
 ## Project structure
 
 ```
 src/
   setup.ts    One-time: create agent, environment, vault
-  run.ts      Clone repo, execute task, push PR
+  run.ts      Clone repo, execute task, push PR (--compare for A/B mode)
 ```
 
 ## License
