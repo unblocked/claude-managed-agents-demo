@@ -1,8 +1,29 @@
-# Unblocked + Claude Managed Agents
+<p align="center">
+  <a href="https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://getunblocked.com/public/unblocked-logo-wordmark-on-dark.svg">
+      <img src="https://getunblocked.com/public/unblocked-logo-wordmark.svg" alt="Unblocked" height="48">
+    </picture>
+    <h3 align="center">Unblocked + Claude Managed Agents</h3>
+  </a>
+</p>
+
+<p align="center">
+  Unblocked + Claude Managed Agents: clone, research institutional context, implement, PR — autonomously.
+</p>
+
+<p align="center">
+  <a href="https://docs.getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo"><strong>Docs</strong></a> ·
+  <a href="https://docs.getunblocked.com/api-reference?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo"><strong>API</strong></a> ·
+  <a href="https://docs.getunblocked.com/changelog?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo"><strong>Changelog</strong></a> ·
+  <a href="https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo"><strong>Unblocked</strong></a>
+</p>
+
+---
 
 **Give Claude Managed Agents institutional memory.**
 
-Point it at a repo and a task. It clones, researches context via [Unblocked](https://getunblocked.com), implements the changes, and opens a PR — all autonomously, informed by your organization's PRs, Slack discussions, Jira issues, and design decisions.
+Point it at a repo and a task. It clones, researches context via [Unblocked](https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo), implements the changes, and opens a PR — all autonomously, informed by your organization's PRs, Slack discussions, Jira issues, and design decisions.
 
 ## How it works
 
@@ -43,7 +64,7 @@ No bridge code. The Unblocked MCP server connects directly to the managed agent 
 
 - [Bun](https://bun.sh)
 - [Anthropic API key](https://console.anthropic.com/settings/keys)
-- [Unblocked API token](https://getunblocked.com)
+- [Unblocked API token](https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=claude_managed_agents_demo)
 - GitHub personal access token (for push + PR creation)
 
 ### Setup
